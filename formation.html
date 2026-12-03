@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Formation | FormaDev</title>
+  <meta name="description" content="Détail d'une formation au développement.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="has-buybar">
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <header class="header">
+    <div class="container header__inner">
+      <a class="brand" href="index.html"><img src="assets/logo.svg" alt="FormaDev, accueil" width="110" height="28"></a>
+      <nav class="nav" id="menu" aria-label="Navigation principale">
+        <ul>
+          <li><a href="index.html#formations">Formations</a></li>
+          <li><a href="index.html#methode">Méthode</a></li>
+          <li><a href="#" data-todo="a-propos.html">À propos</a></li>
+          <li><a href="#" data-todo="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="header__actions">
+        <a class="btn btn--plain btn--sm login" href="#" data-todo="connexion.html">Connexion</a>
+        <a class="btn btn--sm" href="#" data-todo="panier.html">Panier <span class="cart-count" data-cart-count data-testid="compteur-panier">0</span></a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu"><img src="assets/icons/menu.svg" alt="" width="24" height="24"><span class="sr-only">Menu</span></button>
+      </div>
+    </div>
+  </header>
+  <main id="contenu" class="container">
+    <nav class="breadcrumb" aria-label="Fil d'Ariane">
+      <ol><li><a href="index.html">Accueil</a></li><li><a href="index.html#formations">Formations</a></li><li aria-current="page" data-titre>Formation</li></ol>
+    </nav>
+
+    <div class="empty section" id="introuvable" hidden>
+      <h1>Formation introuvable</h1>
+      <p>Cette adresse ne correspond à aucune formation du catalogue.</p>
+      <a class="btn" href="index.html#formations">Retour au catalogue</a>
+    </div>
+
+    <div class="product" id="fiche">
+      <div class="product__intro">
+        <div class="card__meta"><span class="tag" data-categorie></span><span class="tag tag--neutral" data-niveau></span><span class="tag tag--neutral" data-duree></span></div>
+        <h1 data-titre>Formation</h1>
+        <p class="lead" data-resume></p>
+        <div id="visuel" class="cover" aria-hidden="true"></div>
+      </div>
+
+      <aside class="product__aside" aria-label="Acheter la formation">
+        <div class="buybox">
+          <span class="price" data-prix data-testid="prix"></span>
+          <small>Prix fictif, toutes taxes comprises</small>
+          <button class="btn btn--lg btn--block" type="button" data-add="">Ajouter au panier</button>
+          <a class="btn btn--plain btn--block" href="#" data-todo="contact.html">Demander un devis</a>
+          <dl class="facts">
+            <div><dt>Durée</dt><dd data-duree></dd></div>
+            <div><dt>Niveau</dt><dd data-niveau></dd></div>
+            <div><dt>Modules</dt><dd data-modules></dd></div>
+            <div><dt>Format</dt><dd>En ligne, à votre rythme</dd></div>
+          </dl>
+        </div>
+      </aside>
+
+      <div class="product__content">
+        <section aria-labelledby="t-objectifs"><h2 id="t-objectifs">Ce que vous saurez faire</h2><ul class="checklist" id="objectifs"></ul></section>
+        <section class="block" aria-labelledby="t-programme"><h2 id="t-programme">Programme</h2><div id="programme"></div></section>
+        <section class="block" aria-labelledby="t-prerequis"><h2 id="t-prerequis">Prérequis</h2><ul class="checklist" id="prerequis"></ul></section>
+      </div>
+    </div>
+
+    <section class="section" aria-labelledby="t-similaires">
+      <h2 id="t-similaires">Pour continuer</h2>
+      <ul class="grid" id="similaires"></ul>
+    </section>
+
+    <div class="buybar"><span class="price" data-prix></span><button class="btn" type="button" data-add="">Ajouter au panier</button></div>
+  </main>
+  <footer class="footer on-dark">
+    <div class="container">
+      <div class="footer__grid">
+        <div><img src="assets/logo.svg" alt="FormaDev" width="141" height="36"><p>Des formations au développement, tournées vers la pratique.</p></div>
+        <nav aria-label="Catalogue"><h2>Catalogue</h2><ul><li><a href="index.html#formations">Toutes les formations</a></li><li><a href="formation.html?id=javascript-moderne">JavaScript moderne</a></li><li><a href="formation.html?id=git-github">Git et GitHub</a></li></ul></nav>
+        <nav aria-label="Aide"><h2>Aide</h2><ul><li><a href="#" data-todo="faq.html">FAQ</a></li><li><a href="#" data-todo="contact.html">Contact</a></li><li><a href="#" data-todo="connexion.html">Mon compte</a></li></ul></nav>
+        <nav aria-label="Informations légales"><h2>Légal</h2><ul><li><a href="#" data-todo="mentions-legales.html">Mentions légales</a></li><li><a href="#" data-todo="cgv.html">Conditions de vente</a></li><li><a href="#" data-todo="accessibilite.html">Accessibilité</a></li></ul></nav>
+      </div>
+      <p class="footer__legal">Site fictif à but pédagogique : aucune formation n'est réellement vendue.</p>
+    </div>
+  </footer>
+  <div class="toast" role="status" aria-live="polite"></div>
+  <script src="js/data.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/formation.js"></script>
+</body>
+</html>

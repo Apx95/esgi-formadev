@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FormaDev | Formations au développement</title>
+  <meta name="description" content="Formations au développement web : JavaScript, React, Node.js, Python, Git, tests et CI/CD.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <header class="header">
+    <div class="container header__inner">
+      <a class="brand" href="index.html"><img src="assets/logo.svg" alt="FormaDev, accueil" width="110" height="28"></a>
+      <nav class="nav" id="menu" aria-label="Navigation principale">
+        <ul>
+          <li><a href="#formations">Formations</a></li>
+          <li><a href="#methode">Méthode</a></li>
+          <li><a href="#" data-todo="a-propos.html">À propos</a></li>
+          <li><a href="#" data-todo="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="header__actions">
+        <a class="btn btn--plain btn--sm login" href="#" data-todo="connexion.html">Connexion</a>
+        <a class="btn btn--sm" href="#" data-todo="panier.html">Panier <span class="cart-count" data-cart-count data-testid="compteur-panier">0</span></a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu"><img src="assets/icons/menu.svg" alt="" width="24" height="24"><span class="sr-only">Menu</span></button>
+      </div>
+    </div>
+  </header>
+  <main id="contenu">
+    <div class="container hero">
+      <div>
+        <p class="eyebrow">Formations au développement</p>
+        <h1>Apprenez en codant, pas en regardant.</h1>
+        <p class="hero__lead">Des parcours courts et pratiques en front-end, back-end et DevOps. Chaque module se termine par un livrable à garder dans votre dépôt.</p>
+        <div class="hero__cta">
+          <a class="btn btn--lg" href="#formations">Voir les formations <img class="icon" src="assets/icons/arrow-right.svg" alt="" width="16" height="16"></a>
+          <a class="btn btn--plain btn--lg" href="#methode">Notre méthode</a>
+        </div>
+      </div>
+      <div class="terminal" aria-hidden="true"><pre><span class="c">// Votre prochaine compétence</span>
+<span class="k">const</span> vous = {
+  niveau: <span class="s">"curieux"</span>,
+  objectif: <span class="s">"livrer en confiance"</span>
+};
+
+<span class="k">await</span> apprendre(vous);
+<span class="s">✓ tests passés</span>
+<span class="s">✓ branche poussée</span></pre></div>
+    </div>
+
+    <section class="stats" aria-label="Le catalogue en chiffres">
+      <ul class="container">
+        <li><strong>9</strong>formations</li>
+        <li><strong>3</strong>parcours</li>
+        <li><strong>161 h</strong>de contenu</li>
+        <li><strong>100 %</strong>orienté pratique</li>
+      </ul>
+    </section>
+
+    <section class="section container" id="formations" aria-labelledby="titre-formations">
+      <div class="section__head">
+        <h2 id="titre-formations">Nos formations</h2>
+        <p>Filtrez par parcours, cherchez un sujet ou triez selon votre budget.</p>
+      </div>
+      <div class="toolbar">
+        <div class="search">
+          <label class="sr-only" for="recherche">Rechercher une formation</label>
+          <img src="assets/icons/search.svg" alt="" width="20" height="20">
+          <input class="input" id="recherche" type="search" placeholder="Rechercher : React, tests, API…" autocomplete="off">
+        </div>
+        <div>
+          <label class="sr-only" for="tri">Trier les formations</label>
+          <select class="input" id="tri">
+            <option value="defaut">Tri : recommandé</option>
+            <option value="prix-asc">Prix croissant</option>
+            <option value="prix-desc">Prix décroissant</option>
+            <option value="duree">Durée la plus courte</option>
+          </select>
+        </div>
+      </div>
+      <fieldset class="filters">
+        <legend class="sr-only">Filtrer par parcours</legend>
+        <button class="btn btn--plain btn--sm" type="button" data-filter="toutes" aria-pressed="true">Toutes</button>
+        <button class="btn btn--plain btn--sm" type="button" data-filter="front" aria-pressed="false">Front-end</button>
+        <button class="btn btn--plain btn--sm" type="button" data-filter="back" aria-pressed="false">Back-end</button>
+        <button class="btn btn--plain btn--sm" type="button" data-filter="ops" aria-pressed="false">DevOps &amp; qualité</button>
+      </fieldset>
+      <p class="results" id="resultats" role="status"></p>
+      <ul class="grid" id="grille"></ul>
+      <div class="empty" id="vide" hidden>
+        <p>Aucune formation ne correspond à votre recherche.</p>
+        <button class="btn" type="button" id="reinitialiser">Réinitialiser les filtres</button>
+      </div>
+      <noscript><p>Activez JavaScript pour afficher le catalogue.</p></noscript>
+    </section>
+
+    <section class="section band" id="methode" aria-labelledby="titre-methode">
+      <div class="container">
+        <div class="section__head"><h2 id="titre-methode">Une méthode en trois temps</h2></div>
+        <ol class="steps">
+          <li><h3>Comprendre</h3><p>L'essentiel de la notion, avec un exemple court et commenté.</p></li>
+          <li><h3>Pratiquer</h3><p>Un exercice sur un vrai projet, versionné avec Git du début à la fin.</p></li>
+          <li><h3>Vérifier</h3><p>Des tests et une revue de code pour mesurer ce qui est acquis.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section container" aria-labelledby="titre-news">
+      <div class="newsletter">
+        <div><h2 id="titre-news">Les nouvelles formations, avant tout le monde</h2><p>Un e-mail par mois, rien de plus.</p></div>
+        <form id="newsletter" novalidate>
+          <label class="sr-only" for="email">Adresse e-mail</label>
+          <div class="newsletter__row">
+            <input class="input input--lg" id="email" name="email" type="email" autocomplete="email" placeholder="prenom@domaine.fr" aria-describedby="email-msg">
+            <button class="btn btn--lg" type="submit">S'inscrire</button>
+          </div>
+          <p class="form-msg" id="email-msg" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer class="footer on-dark">
+    <div class="container">
+      <div class="footer__grid">
+        <div><img src="assets/logo.svg" alt="FormaDev" width="141" height="36"><p>Des formations au développement, tournées vers la pratique.</p></div>
+        <nav aria-label="Catalogue"><h2>Catalogue</h2><ul><li><a href="index.html#formations">Toutes les formations</a></li><li><a href="formation.html?id=javascript-moderne">JavaScript moderne</a></li><li><a href="formation.html?id=git-github">Git et GitHub</a></li></ul></nav>
+        <nav aria-label="Aide"><h2>Aide</h2><ul><li><a href="#" data-todo="faq.html">FAQ</a></li><li><a href="#" data-todo="contact.html">Contact</a></li><li><a href="#" data-todo="connexion.html">Mon compte</a></li></ul></nav>
+        <nav aria-label="Informations légales"><h2>Légal</h2><ul><li><a href="#" data-todo="mentions-legales.html">Mentions légales</a></li><li><a href="#" data-todo="cgv.html">Conditions de vente</a></li><li><a href="#" data-todo="accessibilite.html">Accessibilité</a></li></ul></nav>
+      </div>
+      <p class="footer__legal">Site fictif à but pédagogique : aucune formation n'est réellement vendue.</p>
+    </div>
+  </footer>
+  <div class="toast" role="status" aria-live="polite"></div>
+  <script src="js/data.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>
