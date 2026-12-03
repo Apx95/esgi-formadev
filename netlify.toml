@@ -6,3 +6,16 @@
 
 [build.environment]
   NODE_VERSION = "22"
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[context.production.environment]
+  API_URL = "https://api.monsite.fr"
+
+[context.develop.environment]
+  API_URL = "https://dev-staging.monsite.fr"
+
+[context.deploy-preview.environment]
+  API_URL = "https://api-staging.monsite.fr"
