@@ -1,0 +1,8 @@
+# Configuration Netlify (elle remplace les réglages saisis dans l'interface).
+# Les tests passent avant chaque déploiement : s'ils échouent, rien n'est mis en ligne.
+[build]
+  command = "npm test && npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"

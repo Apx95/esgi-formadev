@@ -1,0 +1,23 @@
+name: Bug
+description: Signaler un problème sur le site
+title: "Bug : "
+labels: ["bug"]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page concernée
+    validations:
+      required: true
+  - type: textarea
+    id: etapes
+    attributes:
+      label: Étapes pour reproduire
+    validations:
+      required: true
+  - type: textarea
+    id: attendu
+    attributes:
+      label: Résultat attendu et résultat obtenu
+    validations:
+      required: true

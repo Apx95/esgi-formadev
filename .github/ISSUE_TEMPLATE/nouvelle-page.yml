@@ -1,0 +1,34 @@
+name: Nouvelle page
+description: Créer une page manquante du site
+title: "Page : "
+labels: ["page"]
+body:
+  - type: input
+    id: fichier
+    attributes:
+      label: Fichier
+      placeholder: contact.html
+    validations:
+      required: true
+  - type: textarea
+    id: objectif
+    attributes:
+      label: Objectif de la page
+    validations:
+      required: true
+  - type: textarea
+    id: criteres
+    attributes:
+      label: Critères d'acceptation
+      value: |
+        - [ ] La page reprend l'en-tête et le pied de page communs
+        - [ ] Les liens `data-todo` vers cette page sont remplacés
+        - [ ] Affichage correct à 320 px et à 1440 px
+        - [ ] Navigation au clavier possible
+    validations:
+      required: true
+  - type: input
+    id: notion
+    attributes:
+      label: Tâche Notion
+      description: Rempli automatiquement par le workflow S1

@@ -12,6 +12,24 @@ Ouvrir `index.html` dans le navigateur, ou lancer un serveur local :
 npx serve .
 ```
 
+## Tests
+
+```bash
+npm install
+npm test
+```
+
+Les tests (Vitest, dossier `tests/`) vérifient les fonctions de `js/utils.js` et la cohérence du catalogue. Ils tournent aussi :
+
+- dans GitHub Actions, à chaque push sur `main` ou `develop` et à chaque pull request (`.github/workflows/tests.yml`) ;
+- sur Netlify avant chaque déploiement : si un test échoue, rien n'est mis en ligne (`netlify.toml`).
+
+## Déploiement Netlify
+
+`netlify.toml` contient toute la configuration : commande `npm test && npm run build`, dossier publié `dist/`. Dans Netlify, il suffit d'importer le dépôt et de garder `main` comme branche de production.
+
+Une mise en production consomme des crédits du plan gratuit, contrairement aux aperçus de pull request et aux déploiements de branche. Travailler sur `develop` et dans les PR ; fusionner dans `main` seulement pour une livraison.
+
 ## Structure
 
 | Chemin | Rôle |
@@ -24,6 +42,10 @@ npx serve .
 | `js/utils.js` | Fonctions pures (filtre, tri, formats, e-mail), testables avec Node |
 | `js/main.js` | Menu, panier (`localStorage`), notifications |
 | `js/home.js`, `js/formation.js` | Logique propre à chaque page |
+| `tests/` | Tests Vitest |
+| `scripts/build.mjs` | Copie les fichiers publics dans `dist/` |
+| `.github/` | Tests GitHub Actions, modèles d'issue et de pull request |
+| `automatisations/` | Exports des workflows n8n |
 
 ## Pages à créer pendant le cours
 
@@ -40,11 +62,16 @@ Dépôt : <https://github.com/EricReflop/formadev>
 - `main` : version de référence
 - `develop` : branche de travail
 
+Chaque étudiant travaille sur son **fork** (décocher « copier seulement la branche `main` »), puis active les issues et GitHub Actions dans son fork.
+
 ```bash
-git clone https://github.com/EricReflop/formadev.git
+git clone https://github.com/<votre-compte>/formadev.git
 cd formadev
 git switch develop
+git switch -c feature/ma-page
 ```
+
+Une modification passe toujours par une branche, puis une pull request vers `develop`.
 
 ## Crédits
 
