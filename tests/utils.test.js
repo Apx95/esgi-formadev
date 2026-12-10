@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import Utils from "../js/utils.js";
 import Catalogue from "../js/data.js";
 
-const { filtrerFormations, formaterPrix, formaterDuree, emailValide, normaliser } = Utils;
+const { filtrerFormations, formaterPrix, formaterDuree, emailValide, normaliser, totalPanier, validerContact, validerConnexion } = Utils;
 const { FORMATIONS, CATEGORIES } = Catalogue;
 
 describe("normaliser", () => {
@@ -65,5 +65,44 @@ describe("cohérence du catalogue", () => {
     expect(CATEGORIES).toHaveProperty(f.categorie);
     expect(f.prix).toBeGreaterThan(0);
     expect(f.programme.reduce((t, m) => t + m.heures, 0)).toBe(f.heures);
+  });
+});
+
+describe("totalPanier", () => {
+  it("additionne les prix des formations du panier", () => {
+    expect(totalPanier(["javascript-moderne", "git-github"], FORMATIONS)).toBe(690 + 290);
+  });
+  it("vaut 0 pour un panier vide", () => {
+    expect(totalPanier([], FORMATIONS)).toBe(0);
+  });
+  it("ignore un identifiant inconnu", () => {
+    expect(totalPanier(["sql", "n-existe-pas"], FORMATIONS)).toBe(490);
+  });
+});
+
+describe("validerContact", () => {
+  it("accepte un formulaire complet", () => {
+    expect(validerContact({ nom: "Axel", email: "axel@exemple.fr", message: "Bonjour, une question sur React." })).toEqual({});
+  });
+  it("signale les trois champs vides", () => {
+    expect(Object.keys(validerContact({}))).toEqual(["nom", "email", "message"]);
+  });
+  it("refuse un e-mail mal formé et un message trop court", () => {
+    const erreurs = validerContact({ nom: "Axel", email: "axel@", message: "salut" });
+    expect(erreurs).toHaveProperty("email");
+    expect(erreurs).toHaveProperty("message");
+    expect(erreurs).not.toHaveProperty("nom");
+  });
+});
+
+describe("validerConnexion", () => {
+  it("accepte un e-mail valide et un mot de passe de 8 caractères", () => {
+    expect(validerConnexion({ email: "axel@exemple.fr", motDePasse: "12345678" })).toEqual({});
+  });
+  it("refuse un mot de passe trop court", () => {
+    expect(validerConnexion({ email: "axel@exemple.fr", motDePasse: "1234" })).toHaveProperty("motDePasse");
+  });
+  it("signale les champs vides", () => {
+    expect(Object.keys(validerConnexion())).toEqual(["email", "motDePasse"]);
   });
 });
