@@ -211,3 +211,9 @@ p{margin:0 0 1rem}
 .field__error{min-height:1.2rem;margin:0;color:var(--primary-deep);font-size:.875rem;font-weight:600}
 .form .btn{justify-self:start}
 @media (min-width:900px){.form-page{grid-template-columns:1fr 1.2fr;align-items:start}}
+@media (min-width:900px){.form-page--narrow{grid-template-columns:1fr minmax(0,460px)}}
+.password{display:flex;gap:.5rem}
+.password .input{flex:1}
+.form .password .btn{min-height:43px}
+.form__alt{margin:0;color:var(--grey);font-size:.9rem}
+.form__alt a{color:var(--primary-deep)}

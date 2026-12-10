@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import Utils from "../js/utils.js";
 import Catalogue from "../js/data.js";
 
-const { filtrerFormations, formaterPrix, formaterDuree, emailValide, normaliser, totalPanier, validerContact } = Utils;
+const { filtrerFormations, formaterPrix, formaterDuree, emailValide, normaliser, totalPanier, validerContact, validerConnexion } = Utils;
 const { FORMATIONS, CATEGORIES } = Catalogue;
 
 describe("normaliser", () => {
@@ -92,5 +92,17 @@ describe("validerContact", () => {
     expect(erreurs).toHaveProperty("email");
     expect(erreurs).toHaveProperty("message");
     expect(erreurs).not.toHaveProperty("nom");
+  });
+});
+
+describe("validerConnexion", () => {
+  it("accepte un e-mail valide et un mot de passe de 8 caractères", () => {
+    expect(validerConnexion({ email: "axel@exemple.fr", motDePasse: "12345678" })).toEqual({});
+  });
+  it("refuse un mot de passe trop court", () => {
+    expect(validerConnexion({ email: "axel@exemple.fr", motDePasse: "1234" })).toHaveProperty("motDePasse");
+  });
+  it("signale les champs vides", () => {
+    expect(Object.keys(validerConnexion())).toEqual(["email", "motDePasse"]);
   });
 });
