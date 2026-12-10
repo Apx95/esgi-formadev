@@ -26,6 +26,16 @@
   const totalPanier = (ids, liste) =>
     ids.reduce((total, id) => total + (liste.find((f) => f.id === id)?.prix ?? 0), 0);
 
-  root.Utils = { normaliser, formaterPrix, formaterDuree, filtrerFormations, emailValide, totalPanier };
+  // renvoie un objet { champ: message } ; vide si tout est bon
+  function validerContact({ nom = "", email = "", message = "" } = {}) {
+    const erreurs = {};
+    if (nom.trim().length < 2) erreurs.nom = "Indiquez votre nom (2 caractères minimum).";
+    if (!email.trim()) erreurs.email = "Indiquez votre adresse e-mail.";
+    else if (!emailValide(email)) erreurs.email = "Adresse e-mail invalide, par exemple prenom@domaine.fr.";
+    if (message.trim().length < 10) erreurs.message = "Votre message doit faire au moins 10 caractères.";
+    return erreurs;
+  }
+
+  root.Utils = { normaliser, formaterPrix, formaterDuree, filtrerFormations, emailValide, totalPanier, validerContact };
   if (typeof module !== "undefined") module.exports = root.Utils;
 })(typeof window !== "undefined" ? window : globalThis);
