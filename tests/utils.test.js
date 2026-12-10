@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import Utils from "../js/utils.js";
 import Catalogue from "../js/data.js";
 
-const { filtrerFormations, formaterPrix, formaterDuree, emailValide, normaliser, totalPanier } = Utils;
+const { filtrerFormations, formaterPrix, formaterDuree, emailValide, normaliser, totalPanier, validerContact } = Utils;
 const { FORMATIONS, CATEGORIES } = Catalogue;
 
 describe("normaliser", () => {
@@ -77,5 +77,20 @@ describe("totalPanier", () => {
   });
   it("ignore un identifiant inconnu", () => {
     expect(totalPanier(["sql", "n-existe-pas"], FORMATIONS)).toBe(490);
+  });
+});
+
+describe("validerContact", () => {
+  it("accepte un formulaire complet", () => {
+    expect(validerContact({ nom: "Axel", email: "axel@exemple.fr", message: "Bonjour, une question sur React." })).toEqual({});
+  });
+  it("signale les trois champs vides", () => {
+    expect(Object.keys(validerContact({}))).toEqual(["nom", "email", "message"]);
+  });
+  it("refuse un e-mail mal formé et un message trop court", () => {
+    const erreurs = validerContact({ nom: "Axel", email: "axel@", message: "salut" });
+    expect(erreurs).toHaveProperty("email");
+    expect(erreurs).toHaveProperty("message");
+    expect(erreurs).not.toHaveProperty("nom");
   });
 });
