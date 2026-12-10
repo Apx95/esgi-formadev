@@ -65,6 +65,9 @@
     if (e.target.closest(".nav a")) fermerMenu();
   });
 
+  // utilisé par la page panier
+  window.Panier = { lire: lirePanier, ecrire: ecrirePanier, majCompteur, notifier };
+
   window.addEventListener("storage", majCompteur);
   majCompteur();
 })();
