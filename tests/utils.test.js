@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import Utils from "../js/utils.js";
 import Catalogue from "../js/data.js";
 
-const { filtrerFormations, formaterPrix, formaterDuree, emailValide, normaliser } = Utils;
+const { filtrerFormations, formaterPrix, formaterDuree, emailValide, normaliser, totalPanier } = Utils;
 const { FORMATIONS, CATEGORIES } = Catalogue;
 
 describe("normaliser", () => {
@@ -65,5 +65,17 @@ describe("cohérence du catalogue", () => {
     expect(CATEGORIES).toHaveProperty(f.categorie);
     expect(f.prix).toBeGreaterThan(0);
     expect(f.programme.reduce((t, m) => t + m.heures, 0)).toBe(f.heures);
+  });
+});
+
+describe("totalPanier", () => {
+  it("additionne les prix des formations du panier", () => {
+    expect(totalPanier(["javascript-moderne", "git-github"], FORMATIONS)).toBe(690 + 290);
+  });
+  it("vaut 0 pour un panier vide", () => {
+    expect(totalPanier([], FORMATIONS)).toBe(0);
+  });
+  it("ignore un identifiant inconnu", () => {
+    expect(totalPanier(["sql", "n-existe-pas"], FORMATIONS)).toBe(490);
   });
 });
