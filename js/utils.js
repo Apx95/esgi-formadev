@@ -36,6 +36,15 @@
     return erreurs;
   }
 
-  root.Utils = { normaliser, formaterPrix, formaterDuree, filtrerFormations, emailValide, totalPanier, validerContact };
+  function validerConnexion({ email = "", motDePasse = "" } = {}) {
+    const erreurs = {};
+    if (!email.trim()) erreurs.email = "Indiquez votre adresse e-mail.";
+    else if (!emailValide(email)) erreurs.email = "Adresse e-mail invalide.";
+    if (!motDePasse) erreurs.motDePasse = "Indiquez votre mot de passe.";
+    else if (motDePasse.length < 8) erreurs.motDePasse = "Le mot de passe fait au moins 8 caractères.";
+    return erreurs;
+  }
+
+  root.Utils = { normaliser, formaterPrix, formaterDuree, filtrerFormations, emailValide, totalPanier, validerContact, validerConnexion };
   if (typeof module !== "undefined") module.exports = root.Utils;
 })(typeof window !== "undefined" ? window : globalThis);
